@@ -1,0 +1,39 @@
+{
+  "name": "config-protection",
+  "short_name": "enlohhy/config-protection@main",
+  "description": "UbiquityOS plugin that protects configuration files from unauthorized modifications by reverting changes made by non-admin users.",
+  "ubiquity:listeners": [
+    "push"
+  ],
+  "skipBotEvents": false,
+  "configuration": {
+    "default": {},
+    "type": "object",
+    "properties": {
+      "protectedConfigPaths": {
+        "default": [
+          ".ubiquity-os.config.yml",
+          ".ubiquity-os.config.yaml",
+          "ubiquity-os.config.yml",
+          "ubiquity-os.config.yaml",
+          ".github/ubiquity-os.config.yml",
+          ".github/ubiquity-os.config.yaml"
+        ],
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "allowedRoles": {
+        "default": [
+          "admin",
+          "billing_manager"
+        ],
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
